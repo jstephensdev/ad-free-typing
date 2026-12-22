@@ -4,7 +4,7 @@ import { currentTime } from '../services/currentTime';
 import { formatDuration } from '../services/formatDuration';
 
 export const Timer = (): JSX.Element => {
-  const startTime = useAppSelector((state) => state.stats.startTime);
+  const startTime = useAppSelector((state) => state.round.startTime);
   const [now, setNow] = useState(currentTime);
 
   useEffect(() => {

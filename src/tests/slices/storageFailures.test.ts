@@ -1,12 +1,13 @@
 import { mockFakerWords } from '../../setupTests';
-import { TextMode } from '../../store/slices/textSlice';
+import { TextMode } from '../../store/slices/roundSlice';
 
 // the slices read storage when they are first loaded, so load fresh copies
 const loadSlices = async () => {
   vi.resetModules();
   const stats = await import('../../store/slices/statsSlice');
-  const text = await import('../../store/slices/textSlice');
-  return { stats, text };
+  const actions = await import('../../store/roundActions');
+  const { store } = await import('../../store/store');
+  return { stats, actions, store };
 };
 
 const blockStorage = () => {
@@ -43,10 +44,13 @@ test('keeps the saved rounds', async () => {
 
 test('works when storage is blocked', async () => {
   blockStorage();
-  const { stats, text } = await loadSlices();
+  const { stats, actions, store } = await loadSlices();
 
-  const saved = stats.default(undefined, stats.setRecentStat(TextMode.words));
-  expect(saved.recentStats).toHaveLength(1);
-  expect(stats.default(saved, stats.removeAllStats()).recentStats).toEqual([]);
-  expect(text.default(undefined, text.setText(TextMode.words)).text).toBe('fakerWords');
+  store.dispatch(actions.startNewRound(TextMode.numbers));
+  expect(store.getState().round.mode).toBe('Numbers');
+  store.dispatch(actions.startNewRound(TextMode.words));
+  [...'fakerWords'].forEach((key) => store.dispatch(actions.typeKey(key)));
+  expect(store.getState().stats.recentStats).toHaveLength(1);
+  store.dispatch(stats.removeAllStats());
+  expect(store.getState().stats.recentStats).toEqual([]);
 });

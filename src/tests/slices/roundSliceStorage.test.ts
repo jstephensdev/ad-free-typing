@@ -1,11 +1,11 @@
-import type { TextState } from '../../store/slices/textSlice';
+import type { RoundState } from '../../store/slices/roundSlice';
 import { mockFakerWords, mockFakerNumbers } from '../../setupTests';
 
 // the saved option is read when the slice is first loaded, so load a fresh copy
-const loadInitialState = async (saved: string): Promise<TextState> => {
+const loadInitialState = async (saved: string): Promise<RoundState> => {
   localStorage.setItem('textOption', saved);
   vi.resetModules();
-  const { default: reducer } = await import('../../store/slices/textSlice');
+  const { default: reducer } = await import('../../store/slices/roundSlice');
   return reducer(undefined, { type: 'init' });
 };
 
@@ -26,6 +26,6 @@ test.each(['Nope', '', 'words'])('falls back to Words for the saved value "%s"',
   expect(await loadInitialState(saved)).toMatchObject({
     mode: 'Words',
     text: 'fakerWords',
-    currentChar: 'f'
+    position: 0
   });
 });

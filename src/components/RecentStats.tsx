@@ -1,75 +1,48 @@
 import IonIcon from '@reacticons/ionicons';
-import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
-import { RecentStat, removeAllStats, resetStats } from '../store/slices/statsSlice';
 import { Button, ListGroup, Card, Dropdown } from 'react-bootstrap';
-import { setText, TextMode } from '../store/slices/textSlice';
-import { setUrl } from '../store/slices/routingSlice';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
+import { startNewRound } from '../store/roundActions';
+import { RecentStat, removeAllStats } from '../store/slices/statsSlice';
 
-interface Props {
-  recentStats: RecentStat[];
+interface SortOption {
+  label: string;
+  // the rounds are already saved from most to least recent
+  compare?: (a: RecentStat, b: RecentStat) => number;
 }
 
-export const RecentStats = ({ recentStats }: Props): JSX.Element => {
+const defaultSort: SortOption = { label: 'Recent to Least Recent' };
+
+const sortOptions: SortOption[] = [
+  defaultSort,
+  { label: 'Accuracy (Lowest to Highest)', compare: (a, b) => Number(a.acc) - Number(b.acc) },
+  { label: 'Accuracy (Highest to Lowest)', compare: (a, b) => Number(b.acc) - Number(a.acc) },
+  { label: 'WPM (Lowest to Highest)', compare: (a, b) => Number(a.wpm) - Number(b.wpm) },
+  { label: 'WPM (Highest to Lowest)', compare: (a, b) => Number(b.wpm) - Number(a.wpm) }
+];
+
+const itemsPerPage = 9;
+
+export const RecentStats = (): JSX.Element => {
   const dispatch = useAppDispatch();
-  const mode: TextMode = useAppSelector((state) => state.text.mode);
-  const [stats, setStats] = useState<RecentStat[]>([]);
-  const [activeItem, setActiveItem] = useState('default');
+  const recentStats = useAppSelector((state) => state.stats.recentStats);
+  const [sort, setSort] = useState(defaultSort);
   const [currentPage, setCurrentPage] = useState(1);
-  useEffect(() => {
-    setStats(recentStats);
-    setActiveItem('default');
-    setCurrentPage(1);
-  }, [recentStats]);
-  const itemsPerPage = 9;
+
+  const stats = sort.compare ? [...recentStats].sort(sort.compare) : recentStats;
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const currentItems = stats.slice(startIndex, endIndex);
+  const currentItems = stats.slice(startIndex, startIndex + itemsPerPage);
   const totalPages = Math.ceil(stats.length / itemsPerPage);
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+  const changeSort = (option: SortOption) => {
+    setSort(option);
+    setCurrentPage(1);
   };
 
-  const updateText = () => {
-    dispatch(resetStats());
-    dispatch(setText(mode));
-    dispatch(setUrl('/'));
-  };
-
-  const filterBy = {
-    sortAccLowToHigh: () => {
-      setStats(
-        [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(a.acc) - Number(b.acc))
-      );
-      setActiveItem('AccLowToHigh');
-      setCurrentPage(1);
-    },
-    sortAccHighToLow: () => {
-      setStats(
-        [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(b.acc) - Number(a.acc))
-      );
-      setActiveItem('AccHighToLow');
-      setCurrentPage(1);
-    },
-    sortWpmLowToHigh: () => {
-      setStats(
-        [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(a.wpm) - Number(b.wpm))
-      );
-      setActiveItem('WpmLowToHigh');
-      setCurrentPage(1);
-    },
-    sortWpmHighToLow: () => {
-      setStats(
-        [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(b.wpm) - Number(a.wpm))
-      );
-      setActiveItem('WpmHighToLow');
-      setCurrentPage(1);
-    },
-    sortDefault: () => {
-      setStats(recentStats);
-      setActiveItem('default');
-      setCurrentPage(1);
+  const clearStats = () => {
+    if (window.confirm('Clear all Stats')) {
+      dispatch(removeAllStats());
+      changeSort(defaultSort);
     }
   };
 
@@ -116,7 +89,7 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
   return (
     <>
       <div className="statFunctions">
-        <Button variant="flush" onClick={() => updateText()}>
+        <Button variant="flush" onClick={() => dispatch(startNewRound())}>
           <div className="ionIcon">
             <IonIcon
               title="New Round"
@@ -127,56 +100,28 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
             <p>New Round</p>
           </div>
         </Button>
-        {stats?.length > 1 ? (
+        {stats.length > 1 ? (
           <Dropdown>
             <Dropdown.Toggle variant="secondary" id="dropdown-basic" style={{ margin: '20px' }}>
               Sort By
             </Dropdown.Toggle>
             <Dropdown.Menu>
-              <Dropdown.Item
-                onClick={() => filterBy.sortDefault()}
-                className={activeItem === 'default' ? 'active' : ''}
-              >
-                Recent to Least Recent
-              </Dropdown.Item>
-              <Dropdown.Item
-                onClick={() => filterBy.sortAccLowToHigh()}
-                className={activeItem === 'AccLowToHigh' ? 'active' : ''}
-              >
-                Accuracy (Lowest to Highest)
-              </Dropdown.Item>
-              <Dropdown.Item
-                onClick={() => filterBy.sortAccHighToLow()}
-                className={activeItem === 'AccHighToLow' ? 'active' : ''}
-              >
-                Accuracy (Highest to Lowest)
-              </Dropdown.Item>
-              <Dropdown.Item
-                onClick={() => filterBy.sortWpmLowToHigh()}
-                className={activeItem === 'WpmLowToHigh' ? 'active' : ''}
-              >
-                WPM (Lowest to Highest)
-              </Dropdown.Item>
-              <Dropdown.Item
-                onClick={() => filterBy.sortWpmHighToLow()}
-                className={activeItem === 'WpmHighToLow' ? 'active' : ''}
-              >
-                WPM (Highest to Lowest)
-              </Dropdown.Item>
+              {sortOptions.map((option) => (
+                <Dropdown.Item
+                  key={option.label}
+                  onClick={() => changeSort(option)}
+                  className={option === sort ? 'active' : ''}
+                >
+                  {option.label}
+                </Dropdown.Item>
+              ))}
             </Dropdown.Menu>
           </Dropdown>
         ) : (
           ''
         )}
-        {stats?.length ? (
-          <Button
-            variant="flush"
-            onClick={() => {
-              if (window.confirm('Clear all Stats')) {
-                dispatch(removeAllStats());
-              }
-            }}
-          >
+        {stats.length ? (
+          <Button variant="flush" onClick={clearStats}>
             <div className="clear">
               <IonIcon name="close-circle-outline" size="large" data-testid="reset" />
               <p>Clear All Rounds</p>
@@ -187,22 +132,22 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
         )}
       </div>
       <div className="statsContainer">
-        {stats?.length ? renderStats() : <div>Complete a round</div>}
+        {stats.length ? renderStats() : <div>Complete a round</div>}
       </div>
-      {stats?.length ? (
+      {stats.length ? (
         <div className="pagination">
           <span style={{ marginRight: '10px' }}>
             Page {currentPage} of {totalPages}
           </span>
           <button
             style={{ marginRight: '10px' }}
-            onClick={() => handlePageChange(currentPage - 1)}
+            onClick={() => setCurrentPage(currentPage - 1)}
             disabled={currentPage === 1}
           >
             Previous
           </button>
           <button
-            onClick={() => handlePageChange(currentPage + 1)}
+            onClick={() => setCurrentPage(currentPage + 1)}
             disabled={currentPage === totalPages}
           >
             Next

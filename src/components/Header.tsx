@@ -1,19 +1,11 @@
 import IonIcon from '@reacticons/ionicons';
 import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
-import { resetStats } from '../store/slices/statsSlice';
-import { setText, TextMode } from '../store/slices/textSlice';
+import { startNewRound } from '../store/roundActions';
 import { setUrl } from '../store/slices/routingSlice';
 
 export const Header = (): JSX.Element => {
   const dispatch = useAppDispatch();
-  const mode: TextMode = useAppSelector((state) => state.text.mode);
   const pathname = useAppSelector((state) => state.routing.pathname);
-
-  const updateText = (): void => {
-    dispatch(resetStats());
-    dispatch(setText(mode));
-    dispatch(setUrl('/'));
-  };
 
   return (
     <header className="app-header">
@@ -37,7 +29,7 @@ export const Header = (): JSX.Element => {
           className="ionIcon"
           name="arrow-back-circle-outline"
           size="large"
-          onClick={() => updateText()}
+          onClick={() => dispatch(startNewRound())}
           data-testid="new-round"
         />
         <a
