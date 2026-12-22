@@ -17,7 +17,7 @@ export const Options = (): JSX.Element => {
 
   return (
     <div style={{ border: '1px solid black', borderRadius: '25px' }}>
-      <Dropdown role="menuitemcheckbox">
+      <Dropdown>
         <Dropdown.Toggle variant="none" id="dropdown-basic" style={{ border: '0px' }}>
           {mode}
         </Dropdown.Toggle>

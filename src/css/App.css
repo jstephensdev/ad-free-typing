@@ -48,6 +48,15 @@ button.ionIcon {
   color: black;
 }
 
+/* Icon */
+
+.icon {
+  display: inline-block;
+  box-sizing: content-box;
+  fill: currentcolor;
+  stroke: currentcolor;
+}
+
 /* RecentStats & ProgressBar */
 
 .pagination {

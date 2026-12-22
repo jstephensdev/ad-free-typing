@@ -139,7 +139,7 @@ docker ps
 
 ### Icons
 
-- [@reacticons/ionicons](https://www.npmjs.com/package/@reacticons/ionicons)
+- [Ionicons](https://ionic.io/ionicons)
 
 ### State management
 

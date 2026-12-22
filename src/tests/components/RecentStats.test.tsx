@@ -51,28 +51,34 @@ test.each([
 
 const click = (name: string) => fireEvent.click(screen.getByText(name));
 
-const sortByWpm = () => {
-  click('Sort By');
+// the menu positions itself just after it opens, so wait for that to finish
+const openSortMenu = () =>
+  act(async () => {
+    click('Sort By');
+  });
+
+const sortByWpm = async () => {
+  await openSortMenu();
   click('WPM (Highest to Lowest)');
 };
 
-const highlightedSort = () => {
-  click('Sort By');
+const highlightedSort = async () => {
+  await openSortMenu();
   return document.querySelector('.dropdown-item.active')?.textContent;
 };
 
-test('changing the sort goes back to the first page', () => {
+test('changing the sort goes back to the first page', async () => {
   renderRounds(20);
   click('Next');
-  sortByWpm();
+  await sortByWpm();
   expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
   expect(screen.getByText('round 19')).toBeInTheDocument();
 });
 
-test('clearing all rounds resets the sort and page', () => {
+test('clearing all rounds resets the sort and page', async () => {
   const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
   renderRounds(20);
-  sortByWpm();
+  await sortByWpm();
   click('Next');
   click('Clear All Rounds');
   confirm.mockRestore();
@@ -81,7 +87,7 @@ test('clearing all rounds resets the sort and page', () => {
 
   act(() => saveRounds(2));
   expect(screen.getByText('Page 1 of 1')).toBeInTheDocument();
-  expect(highlightedSort()).toBe('Recent to Least Recent');
+  expect(await highlightedSort()).toBe('Recent to Least Recent');
 });
 
 test('declining to clear keeps the rounds', () => {
@@ -92,12 +98,12 @@ test('declining to clear keeps the rounds', () => {
   expect(screen.getByText('round 0')).toBeInTheDocument();
 });
 
-test('the border stays on the most recent round after sorting', () => {
+test('the border stays on the most recent round after sorting', async () => {
   renderRounds(20);
   const marked = () => document.querySelector('.most-recent-stat')?.textContent;
   expect(marked()).toContain('round 0');
 
-  sortByWpm();
+  await sortByWpm();
   expect(marked()).toBeUndefined();
 
   click('Next');

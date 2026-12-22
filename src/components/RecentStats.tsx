@@ -1,9 +1,9 @@
-import IonIcon from '@reacticons/ionicons';
 import { Button, ListGroup, Card, Dropdown } from 'react-bootstrap';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
 import { startNewRound } from '../store/roundActions';
 import { RecentStat, removeAllStats } from '../store/slices/statsSlice';
+import { Icon } from './Icon';
 
 interface SortOption {
   label: string;
@@ -91,12 +91,7 @@ export const RecentStats = (): JSX.Element => {
       <div className="statFunctions">
         <Button variant="flush" onClick={() => dispatch(startNewRound())}>
           <div className="ionIcon">
-            <IonIcon
-              title="New Round"
-              name="arrow-back-circle-outline"
-              size="large"
-              data-testid="new-text-reset"
-            />
+            <Icon name="arrow-back-circle-outline" />
             <p>New Round</p>
           </div>
         </Button>
@@ -123,7 +118,7 @@ export const RecentStats = (): JSX.Element => {
         {stats.length ? (
           <Button variant="flush" onClick={clearStats}>
             <div className="clear">
-              <IonIcon name="close-circle-outline" size="large" data-testid="reset" />
+              <Icon name="close-circle-outline" />
               <p>Clear All Rounds</p>
             </div>
           </Button>

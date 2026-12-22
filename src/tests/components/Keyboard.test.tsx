@@ -4,9 +4,7 @@ import { store } from '../../store/store';
 import { Keyboard } from '../../components/Keyboard/Keyboard';
 
 vi.mock('../../hooks/useKeyDetection', () => ({
-  useKeyDetection: () => ({
-    downHandler: vi.fn()
-  })
+  useKeyDetection: () => ''
 }));
 
 const setup = () => {
