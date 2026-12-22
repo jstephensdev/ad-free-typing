@@ -13,25 +13,29 @@ export const Header = (): JSX.Element => {
         Ad Free Typing
       </button>
       <div style={{ display: 'flex', alignItems: 'center' }}>
-        <IonIcon
+        <button
           title="View Recent Stats"
           className="ionIcon"
-          style={{ height: '1.6rem', width: '1.6rem' }}
-          name="stats-chart"
-          size="large"
-          data-testid="view-recent-stats"
           onClick={() =>
             pathname === '/recentStats' ? dispatch(setUrl('/')) : dispatch(setUrl('/recentStats'))
           }
-        />
-        <IonIcon
+          data-testid="view-recent-stats"
+        >
+          <IonIcon
+            aria-hidden="true"
+            style={{ height: '1.6rem', width: '1.6rem' }}
+            name="stats-chart"
+            size="large"
+          />
+        </button>
+        <button
           title="New Round"
           className="ionIcon"
-          name="arrow-back-circle-outline"
-          size="large"
           onClick={() => dispatch(startNewRound())}
           data-testid="new-round"
-        />
+        >
+          <IonIcon aria-hidden="true" name="arrow-back-circle-outline" size="large" />
+        </button>
         <a
           href="https://github.com/jstephensdev/ad-free-typing"
           target="_blank"
