@@ -1,7 +1,7 @@
-import IonIcon from '@reacticons/ionicons';
 import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
 import { startNewRound } from '../store/roundActions';
 import { setUrl } from '../store/slices/routingSlice';
+import { Icon } from './Icon';
 
 export const Header = (): JSX.Element => {
   const dispatch = useAppDispatch();
@@ -21,12 +21,7 @@ export const Header = (): JSX.Element => {
           }
           data-testid="view-recent-stats"
         >
-          <IonIcon
-            aria-hidden="true"
-            style={{ height: '1.6rem', width: '1.6rem' }}
-            name="stats-chart"
-            size="large"
-          />
+          <Icon name="stats-chart" size="1.6rem" />
         </button>
         <button
           title="New Round"
@@ -34,16 +29,17 @@ export const Header = (): JSX.Element => {
           onClick={() => dispatch(startNewRound())}
           data-testid="new-round"
         >
-          <IonIcon aria-hidden="true" name="arrow-back-circle-outline" size="large" />
+          <Icon name="arrow-back-circle-outline" />
         </button>
         <a
+          title="Github Repo Link"
           href="https://github.com/jstephensdev/ad-free-typing"
           target="_blank"
           rel="noreferrer"
           className="ionIcon"
           data-testid="github"
         >
-          <IonIcon title="Github Repo Link" name="logo-github" size="large" />
+          <Icon name="logo-github" />
         </a>
       </div>
     </header>

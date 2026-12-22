@@ -20,8 +20,8 @@ test('renders ad free typing heading', () => {
 
 test('renders github icon link', () => {
   setup();
-  const heading = screen.getByTestId('github');
-  expect(heading).toBeInTheDocument();
+  const link = screen.getByRole('link', { name: 'Github Repo Link' });
+  expect(link).toBeInTheDocument();
 });
 
 test('renders start over outline icon', () => {
