@@ -67,7 +67,7 @@ export const Keyboard = (): JSX.Element => {
       dispatch(setTypedChars(updatedTypedChars));
       dispatch(setAcc(((updatedOutgoingChars.length * 100) / updatedTypedChars.length).toFixed(2)));
     }
-    if (text.length === outgoingChars.length) {
+    if (text.length === updatedOutgoingChars.length) {
       dispatch(setRecentStat(mode));
       dispatch(setUrl('/recentStats'));
       dispatch(resetStats());
