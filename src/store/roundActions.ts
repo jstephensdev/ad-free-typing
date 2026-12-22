@@ -8,8 +8,8 @@ import {
   selectWordsDuration,
   selectWpm
 } from './roundSelectors';
+import { goTo } from './navigation';
 import { keyTyped, roundStarted, TextMode } from './slices/roundSlice';
-import { setUrl } from './slices/routingSlice';
 import { addRecentStat } from './slices/statsSlice';
 import type { AppThunk } from './store';
 
@@ -18,7 +18,7 @@ export const startNewRound =
   (mode?: TextMode): AppThunk =>
   (dispatch, getState) => {
     dispatch(roundStarted(mode ?? getState().round.mode));
-    dispatch(setUrl('/'));
+    dispatch(goTo('/'));
   };
 
 export const typeKey =
@@ -45,6 +45,6 @@ export const typeKey =
         timeDateStamp: formatTimestamp(currentTime())
       })
     );
-    dispatch(setUrl('/recentStats'));
+    dispatch(goTo('/recentStats'));
     dispatch(roundStarted(mode));
   };

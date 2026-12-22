@@ -56,3 +56,10 @@ test('the New Round button starts the round again', () => {
   fireEvent.click(screen.getByRole('button', { name: 'New Round' }));
   expect(store.getState().round.position).toBe(0);
 });
+
+test('links to the credits in a new tab', () => {
+  setup();
+  const link = screen.getByRole('link', { name: /Credits and licenses/ });
+  expect(link).toHaveAttribute('href', '/credits.html');
+  expect(link).toHaveAttribute('target', '_blank');
+});

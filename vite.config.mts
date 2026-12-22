@@ -10,7 +10,9 @@ export default defineConfig({
     strictPort: true
   },
   build: {
-    outDir: 'build'
+    outDir: 'build',
+    // the notices of every bundled package, linked from public/credits.html
+    license: { fileName: 'licenses/third-party.txt' }
   },
   test: {
     environment: 'jsdom',

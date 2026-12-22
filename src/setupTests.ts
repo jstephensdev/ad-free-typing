@@ -26,19 +26,14 @@ mockFakerAlphaNumeric.mockReturnValue('fak3rAlphaNum3ric');
 mockFakerNumbers.mockReturnValue('1234 1234');
 mockPhrases.mockImplementation((flag) => (flag === 'easy' ? 'test test test' : 'Text, test!'));
 
-export const mockHref = vi.fn();
 export const mockPathname = vi.fn();
 
 Object.defineProperty(window, 'location', {
   value: {
-    get href() {
-      return mockHref();
-    },
     get pathname() {
       return mockPathname();
     }
   }
 });
 
-mockHref.mockReturnValue('http://localhost/');
 mockPathname.mockReturnValue('/');

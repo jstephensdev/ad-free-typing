@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
 import { startNewRound } from '../store/roundActions';
-import { setUrl } from '../store/slices/routingSlice';
+import { goTo } from '../store/navigation';
 import { Icon } from './Icon';
 
 export const Header = (): JSX.Element => {
@@ -9,7 +9,7 @@ export const Header = (): JSX.Element => {
 
   return (
     <header className="app-header">
-      <button className="title" onClick={() => dispatch(setUrl('/'))}>
+      <button className="title" onClick={() => dispatch(goTo('/'))}>
         Ad Free Typing
       </button>
       <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -17,7 +17,7 @@ export const Header = (): JSX.Element => {
           title="View Recent Stats"
           className="ionIcon"
           onClick={() =>
-            pathname === '/recentStats' ? dispatch(setUrl('/')) : dispatch(setUrl('/recentStats'))
+            pathname === '/recentStats' ? dispatch(goTo('/')) : dispatch(goTo('/recentStats'))
           }
           data-testid="view-recent-stats"
         >
@@ -40,6 +40,10 @@ export const Header = (): JSX.Element => {
           data-testid="github"
         >
           <Icon name="logo-github" />
+        </a>
+        {/* a new tab, so that reading it doesn't interrupt a round */}
+        <a href="/credits.html" target="_blank" rel="noreferrer" className="credits-link">
+          Credits and licenses <span className="visually-hidden">(opens in a new tab)</span>
         </a>
       </div>
     </header>

@@ -7,7 +7,7 @@
 - **TypeScript and React**, built with [Vite](https://vite.dev/guide/) and tested with [Vitest](https://vitest.dev/guide/)
 - **Redux Toolkit** for state management
 - **Faker** for text generation
-- **Ionicons** for icons
+- **Ionicons** for icons, copied into `src/components/Icon.tsx` with their license notice
 - **React Bootstrap** for the progress bar and dropdowns
 - **localStorage** for saved rounds and settings
 
@@ -43,6 +43,8 @@ docker run --rm -it -p 3000:3000 adfreetyping
 ```
 
 Open http://localhost:3000. Press Ctrl+C to stop the app and remove the container.
+
+The image keeps the code from when it was built. To see later changes, stop the app, build the image again and run it again.
 
 ### Run the app with live updates
 
@@ -82,6 +84,14 @@ This runs ESLint and the type check, then builds the app. The output is discarde
 
 The image starts with `npm start`, so `--entrypoint npm` is needed to run any other npm script.
 
+### Open the production build
+
+```bash
+docker run --rm -it -p 3000:3000 --entrypoint sh adfreetyping -c "npx vite build && npx vite preview --host --port 3000"
+```
+
+Open http://localhost:3000. The package licenses linked from the credits page are created by the build, so that link only works here and on the live site.
+
 ### Rebuild after changes
 
 Only `src` is shared with the running container. After switching branches or changing files outside `src`, remove the container, rebuild the image and start it again. The tests and production build use the image, so rebuild before running them too.
@@ -116,66 +126,16 @@ docker ps
 - Sorting recent rounds by accuracy or WPM
 - Clearing all saved rounds
 - Client-side routing with Redux
+- Credits page with the licenses of the icons and packages used
 - Dockerfile and Docker instructions
 
 ## Incomplete Features
 
 - Database connection (MySQL or PostgreSQL)
 
-## Resources
-
-### Key press detection
+## Articles that helped
 
 - [Create a typing game with React Hooks, useKeyPress and Faker](https://betterprogramming.pub/create-a-typing-game-with-react-hooks-usekeypress-and-faker-28bbc7919820)
-
-### Timer
-
 - [setInterval in React components using Hooks](https://upmostly.com/tutorials/setinterval-in-react-components-using-hooks)
-
-### Text generation
-
-- [Faker on GitHub](https://github.com/faker-js/faker)
-- [Faker API](https://fakerjs.dev/api/)
-
-### Icons
-
-- [Ionicons](https://ionic.io/ionicons)
-
-### State management
-
-- [Redux Toolkit](https://redux-toolkit.js.org/)
-- [Redux Essentials, part 1: overview and concepts](https://redux.js.org/tutorials/essentials/part-1-overview-concepts)
-- [Redux Essentials, part 2: app structure](https://redux.js.org/tutorials/essentials/part-2-app-structure)
-- [Immer](https://immerjs.github.io/immer/), which lets reducers use mutating logic
-
-### Tests
-
-- [Writing tests for Redux](https://redux.js.org/usage/writing-tests)
-- [Mocking the window object](https://marek-rozmus.medium.com/mocking-window-object-d316050ae7a5)
-
-### Routing
-
 - [Routing with Redux](https://read.reduxbook.com/markdown/part2/09-routing.html)
-- [Routing example on CodeSandbox](https://codesandbox.io/s/4ryppz540)
-- [Do you even need a routing library?](https://jamesknelson.com/even-need-routing-library/)
-- MDN: [History.pushState()](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState), [History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API) and [Working with the History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API)
-- [Deploying to Netlify with client-side routing](https://create-react-app.dev/docs/deployment/#netlify)
-
-### Accessibility
-
-- [Accessibility in React](https://reactjs.org/docs/accessibility.html)
-
-### Bootstrap
-
-- [React Bootstrap introduction](https://react-bootstrap.github.io/getting-started/introduction/)
-- [Adding Bootstrap to a React app](https://create-react-app.dev/docs/adding-bootstrap)
-
-### TypeScript and React
-
-- [Using TypeScript with React: tutorial and examples](https://blog.logrocket.com/how-use-typescript-react-tutorial-examples/)
-
-### Docker
-
-- [Docker Hub](https://hub.docker.com/search?q=)
-- [Example React and nginx Dockerfile](https://github.com/docker/awesome-compose/blob/master/react-nginx/Dockerfile)
-- [How to use the official nginx Docker image](https://www.docker.com/blog/how-to-use-the-official-nginx-docker-image/)
+- [Mocking the window object](https://marek-rozmus.medium.com/mocking-window-object-d316050ae7a5)
