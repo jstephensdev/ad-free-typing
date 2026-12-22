@@ -4,10 +4,10 @@ import { store } from '../../store/store';
 import { Keyboard } from '../../components/Keyboard/Keyboard';
 import React from 'react';
 
-jest.mock('../../hooks/useKeyDetection', () => ({
+vi.mock('../../hooks/useKeyDetection', () => ({
   useKeyDetection: () => ({
-    downHandler: jest.fn(),
-  }),
+    downHandler: vi.fn()
+  })
 }));
 
 const setup = () => {

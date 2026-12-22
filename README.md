@@ -4,9 +4,9 @@
 
 ## Technology Used
 
-1. TypeScript and React, set up with Create React App
-   1. https://create-react-app.dev/docs/adding-typescript/
-   2. `npx create-react-app my-app --template typescript`
+1. TypeScript and React, built with Vite and tested with Vitest
+   1. https://vite.dev/guide/
+   2. https://vitest.dev/guide/
 2. Redux with Redux Toolkit
 3. Faker for text generation
 4. Ionicons for icons
@@ -38,13 +38,23 @@ cd ad-free-typing
 docker build -t adfreetyping .
 ```
 
-### Run the app with live updates
+### Run the app
 
 ```bash
-docker run -d --name adfreetyping-dev -p 3000:3000 -e CI=true -e WATCHPACK_POLLING=true -v "$PWD/src:/app/src" adfreetyping
+docker run --rm -it -p 3000:3000 adfreetyping
 ```
 
-Open http://localhost:3000. The first load is ready once the logs show `webpack compiled successfully`:
+Open http://localhost:3000. Press Ctrl+C to stop the app and remove the container.
+
+### Run the app with live updates
+
+Use this instead when editing the code. It runs in the background and shares the `src` folder with the container.
+
+```bash
+docker run -d --name adfreetyping-dev -p 3000:3000 -e CHOKIDAR_USEPOLLING=true -v "$PWD/src:/app/src" adfreetyping
+```
+
+Open http://localhost:3000. The first load is ready once the logs show `ready in`:
 
 ```bash
 docker logs adfreetyping-dev
@@ -55,7 +65,7 @@ Changes saved under `src` appear in the running app.
 ### Run the tests
 
 ```bash
-docker run --rm -e CI=true --entrypoint npm adfreetyping test -- --watchAll=false
+docker run --rm --entrypoint npm adfreetyping test
 ```
 
 ### Run the production build
@@ -75,7 +85,7 @@ Only `src` is shared with the running container. After switching branches or cha
 ```bash
 docker rm -f adfreetyping-dev
 docker build -t adfreetyping .
-docker run -d --name adfreetyping-dev -p 3000:3000 -e CI=true -e WATCHPACK_POLLING=true -v "$PWD/src:/app/src" adfreetyping
+docker run -d --name adfreetyping-dev -p 3000:3000 -e CHOKIDAR_USEPOLLING=true -v "$PWD/src:/app/src" adfreetyping
 ```
 
 ### Stop and remove the container

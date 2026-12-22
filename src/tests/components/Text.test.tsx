@@ -12,9 +12,7 @@ const setup = () => {
   );
 };
 
-setup();
-
-afterEach(() => {
+beforeEach(() => {
   setup();
 });
 

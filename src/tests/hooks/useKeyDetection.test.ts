@@ -18,7 +18,7 @@ test('clears the pressed key when it is released', () => {
 });
 
 test('registers repeated presses of the same key', () => {
-  const callback = jest.fn();
+  const callback = vi.fn();
   renderHook(() => useKeyDetection(callback));
   [1, 2].forEach(() => {
     fireEvent.keyDown(window, a);
