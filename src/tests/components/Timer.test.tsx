@@ -1,7 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { store } from '../../store/store';
-import React from 'react';
 import { Timer } from '../../components/Timer';
 import { setStartTime } from '../../store/slices/statsSlice';
 import { currentTime } from '../../services/currentTime';

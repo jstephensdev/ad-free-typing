@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { store } from '../../store/store';
 import { Keyboard } from '../../components/Keyboard/Keyboard';
-import React from 'react';
 
 vi.mock('../../hooks/useKeyDetection', () => ({
   useKeyDetection: () => ({
