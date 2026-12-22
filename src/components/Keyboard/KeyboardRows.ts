@@ -264,7 +264,7 @@ export const KeyboardRows: Array<Array<key>> = [
     },
     {
       id: 28,
-      name: ['<', '.'],
+      name: ['>', '.'],
       class: 'key-default key-double'
     },
     {
@@ -294,6 +294,7 @@ export const KeyboardRows: Array<Array<key>> = [
     {
       id: 42,
       name: 'Super',
+      key: 'Meta',
       class: 'key-default'
     },
     {

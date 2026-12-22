@@ -1,22 +1,28 @@
 import { useEffect, useState } from 'react';
-import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
+import { useAppSelector } from '../hooks/useReduxHooks';
 import { currentTime } from '../services/currentTime';
 import { formatDuration } from '../services/formatDuration';
 
 export const Timer = (): JSX.Element => {
-  const dispatch = useAppDispatch();
   const startTime = useAppSelector((state) => state.stats.startTime);
-  const [duration, setDuration] = useState('00.00');
+  const [now, setNow] = useState(currentTime);
 
   useEffect(() => {
-    let interval: any;
-    if (startTime > 0) {
-      interval = setInterval(() => {
-        setDuration(formatDuration(currentTime() - startTime));
-      }, 1000);
+    if (startTime === 0) {
+      return;
     }
-    return () => clearInterval(interval);
-  }, [startTime, dispatch]);
+    const update = () => setNow(currentTime());
+    const interval = setInterval(update, 1000);
+    // browsers slow down intervals while the page is hidden
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [startTime]);
 
-  return <span className="duration">{`${startTime === 0 ? '00:00' : duration}`}</span>;
+  // now is older than startTime until the first tick of a round
+  const elapsed = startTime === 0 ? 0 : Math.max(0, now - startTime);
+
+  return <span className="duration">{formatDuration(elapsed)}</span>;
 };

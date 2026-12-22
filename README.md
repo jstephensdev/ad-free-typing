@@ -122,11 +122,6 @@ docker ps
 
 - Database connection (MySQL or PostgreSQL)
 
-## Known Bugs
-
-- The timer takes a second to catch up after the page has been hidden
-- A key stays highlighted if you switch windows while holding it
-
 ## Resources
 
 ### Key press detection
