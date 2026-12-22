@@ -13,21 +13,84 @@ This, https://adfreetyping.netlify.app/, is a typing practice app based on my fa
 5. React Bootstrap for progress bar and dropdown
 6. localstorage
 
-## Running Locally
+## Running with Docker
 
-1. fork project
-2. npm i
-3. npm start
+The app is run, tested and built in Docker, so Node.js and npm are not needed on your machine.
 
-### Docker Startup Guide
+### Prerequisites
 
-1. docker build . --no-cache -t adfreetyping
-2. docker run --rm -p 3000:3000 adfreetyping
+1. Git
+2. Docker, installed and running
+3. Port 3000 free
 
-### helpful docker commands
+The commands below are for a macOS or Linux shell, run from the project folder.
 
-1. docker image list
-2. docker ps
+### Clone the project
+
+```bash
+git clone https://github.com/jstephensdev/ad-free-typing.git
+cd ad-free-typing
+```
+
+### Build the image
+
+```bash
+docker build -t adfreetyping .
+```
+
+### Run the app with live updates
+
+```bash
+docker run -d --name adfreetyping-dev -p 3000:3000 -e CI=true -e WATCHPACK_POLLING=true -v "$PWD/src:/app/src" adfreetyping
+```
+
+Open http://localhost:3000. The first load is ready once the logs show `webpack compiled successfully`:
+
+```bash
+docker logs adfreetyping-dev
+```
+
+Changes saved under `src` appear in the running app.
+
+### Run the tests
+
+```bash
+docker run --rm -e CI=true --entrypoint npm adfreetyping test -- --watchAll=false
+```
+
+### Run the production build
+
+```bash
+docker run --rm --entrypoint npm adfreetyping run build
+```
+
+This checks that the app builds. The output is discarded when the container exits.
+
+The image starts with `npm start`, so `--entrypoint npm` is needed to run any other npm script.
+
+### Rebuild after changes
+
+Only `src` is shared with the running container. After switching branches or changing files outside `src`, remove the container, rebuild the image and start it again. The tests and production build use the image, so rebuild before running them too.
+
+```bash
+docker rm -f adfreetyping-dev
+docker build -t adfreetyping .
+docker run -d --name adfreetyping-dev -p 3000:3000 -e CI=true -e WATCHPACK_POLLING=true -v "$PWD/src:/app/src" adfreetyping
+```
+
+### Stop and remove the container
+
+```bash
+docker stop adfreetyping-dev
+docker rm adfreetyping-dev
+```
+
+### Helpful Docker commands
+
+```bash
+docker image list
+docker ps
+```
 
 ## Completed Features
 
