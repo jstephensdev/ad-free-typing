@@ -1,7 +1,6 @@
 import { fireEvent, render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { store } from '../../store/store';
-import React from 'react';
 import { Keyboard } from '../../components/Keyboard/Keyboard';
 import { setText, TextMode } from '../../store/slices/textSlice';
 import { mockFakerWords } from '../../setupTests';
