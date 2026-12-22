@@ -9,8 +9,8 @@ import { currentTime } from '../../services/currentTime';
 import { removeAllStats } from '../../store/slices/statsSlice';
 import { setUrl } from '../../store/slices/routingSlice';
 
-jest.mock('../../services/currentTime', () => ({
-  currentTime: jest.fn()
+vi.mock('../../services/currentTime', () => ({
+  currentTime: vi.fn()
 }));
 
 test('ends the round on the last correct character', () => {
@@ -32,7 +32,7 @@ test('ends the round on the last correct character', () => {
 });
 
 test('counts the final word and times the round to its last character', () => {
-  const now = currentTime as jest.Mock;
+  const now = vi.mocked(currentTime);
   store.dispatch(removeAllStats());
   store.dispatch(setUrl('/'));
   mockFakerWords.mockReturnValue('ab cd');

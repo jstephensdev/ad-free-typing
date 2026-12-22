@@ -6,17 +6,17 @@ import { Timer } from '../../components/Timer';
 import { setStartTime } from '../../store/slices/statsSlice';
 import { currentTime } from '../../services/currentTime';
 
-jest.mock('../../services/currentTime', () => ({
-  currentTime: jest.fn()
+vi.mock('../../services/currentTime', () => ({
+  currentTime: vi.fn()
 }));
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 test('shows the elapsed minutes and seconds', () => {
-  jest.useFakeTimers();
-  (currentTime as jest.Mock).mockReturnValue(66000);
+  vi.useFakeTimers();
+  vi.mocked(currentTime).mockReturnValue(66000);
   store.dispatch(setStartTime(1000));
   render(
     <Provider store={store}>
@@ -24,7 +24,7 @@ test('shows the elapsed minutes and seconds', () => {
     </Provider>
   );
   act(() => {
-    jest.advanceTimersByTime(1000);
+    vi.advanceTimersByTime(1000);
   });
   expect(screen.getByText('01:05')).toBeInTheDocument();
 });

@@ -10,9 +10,7 @@ const setup = () =>
     </Provider>
   );
 
-setup();
-
-afterEach(() => {
+beforeEach(() => {
   setup();
 });
 
