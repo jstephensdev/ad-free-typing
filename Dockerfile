@@ -2,9 +2,12 @@ FROM node:26
 
 WORKDIR /app
 
-COPY . .
+# installed before the rest is copied, so code changes don't reinstall packages
+COPY package.json package-lock.json ./
 
-RUN npm install 
+RUN npm ci
+
+COPY . .
 
 EXPOSE 3000
 
