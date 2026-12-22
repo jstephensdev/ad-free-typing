@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
 import { currentTime } from '../services/currentTime';
+import { formatDuration } from '../services/formatDuration';
 
 export const Timer = (): JSX.Element => {
   const dispatch = useAppDispatch();
@@ -11,8 +12,7 @@ export const Timer = (): JSX.Element => {
     let interval: any;
     if (startTime > 0) {
       interval = setInterval(() => {
-        const duration = new Date(currentTime() - startTime);
-        setDuration(duration.toLocaleTimeString('en-US').slice(2, 7));
+        setDuration(formatDuration(currentTime() - startTime));
       }, 1000);
     }
     return () => clearInterval(interval);

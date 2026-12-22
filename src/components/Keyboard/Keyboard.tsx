@@ -2,6 +2,7 @@ import { KeyboardRows, key } from './KeyboardRows';
 import { useAppDispatch, useAppSelector } from '../../hooks/useReduxHooks';
 import { useKeyDetection } from '../../hooks/useKeyDetection';
 import { currentTime } from '../../services/currentTime';
+import { formatDuration } from '../../services/formatDuration';
 import {
   resetStats,
   setAcc,
@@ -55,8 +56,7 @@ export const Keyboard = (): JSX.Element => {
         dispatch(setWordCount(wordCount + 1));
         const durationInMinutes = (currentTime() - startTime) / 60000.0;
         dispatch(setWpm(((wordCount + 1) / durationInMinutes).toFixed(2)));
-        const duration = new Date(currentTime() - startTime);
-        dispatch(setDuration(duration.toLocaleTimeString('en-US').slice(2, 7)));
+        dispatch(setDuration(formatDuration(currentTime() - startTime)));
       }
     }
     if (
