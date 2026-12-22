@@ -121,58 +121,60 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
           </div>
         </Button>
         {stats?.length > 1 ? (
-          <>
-            <Dropdown>
-              <Dropdown.Toggle variant="secondary" id="dropdown-basic" style={{ margin: '20px' }}>
-                Sort By
-              </Dropdown.Toggle>
-              <Dropdown.Menu>
-                <Dropdown.Item
-                  onClick={() => filterBy.sortDefault()}
-                  className={activeItem === 'default' ? 'active' : ''}
-                >
-                  Recent to Least Recent
-                </Dropdown.Item>
-                <Dropdown.Item
-                  onClick={() => filterBy.sortAccLowToHigh()}
-                  className={activeItem === 'AccLowToHigh' ? 'active' : ''}
-                >
-                  Accurracy (Lowest to Hightest)
-                </Dropdown.Item>
-                <Dropdown.Item
-                  onClick={() => filterBy.sortAccHighToLow()}
-                  className={activeItem === 'AccHighToLow' ? 'active' : ''}
-                >
-                  Accurracy(Highest to lowest)
-                </Dropdown.Item>
-                <Dropdown.Item
-                  onClick={() => filterBy.sortWpmLowToHigh()}
-                  className={activeItem === 'WpmLowToHigh' ? 'active' : ''}
-                >
-                  WPM(Lowest to Highest)
-                </Dropdown.Item>
-                <Dropdown.Item
-                  onClick={() => filterBy.sortWpmHighToLow()}
-                  className={activeItem === 'WpmHighToLow' ? 'active' : ''}
-                >
-                  WPM(Highest to lowest)
-                </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>
-            <Button
-              variant="flush"
-              onClick={() => {
-                if (window.confirm('Clear all Stats')) {
-                  dispatch(removeAllStats());
-                }
-              }}
-            >
-              <div className="clear">
-                <IonIcon name="close-circle-outline" size="large" data-testid="reset" />
-                <p>Clear All Rounds</p>
-              </div>
-            </Button>
-          </>
+          <Dropdown>
+            <Dropdown.Toggle variant="secondary" id="dropdown-basic" style={{ margin: '20px' }}>
+              Sort By
+            </Dropdown.Toggle>
+            <Dropdown.Menu>
+              <Dropdown.Item
+                onClick={() => filterBy.sortDefault()}
+                className={activeItem === 'default' ? 'active' : ''}
+              >
+                Recent to Least Recent
+              </Dropdown.Item>
+              <Dropdown.Item
+                onClick={() => filterBy.sortAccLowToHigh()}
+                className={activeItem === 'AccLowToHigh' ? 'active' : ''}
+              >
+                Accurracy (Lowest to Hightest)
+              </Dropdown.Item>
+              <Dropdown.Item
+                onClick={() => filterBy.sortAccHighToLow()}
+                className={activeItem === 'AccHighToLow' ? 'active' : ''}
+              >
+                Accurracy(Highest to lowest)
+              </Dropdown.Item>
+              <Dropdown.Item
+                onClick={() => filterBy.sortWpmLowToHigh()}
+                className={activeItem === 'WpmLowToHigh' ? 'active' : ''}
+              >
+                WPM(Lowest to Highest)
+              </Dropdown.Item>
+              <Dropdown.Item
+                onClick={() => filterBy.sortWpmHighToLow()}
+                className={activeItem === 'WpmHighToLow' ? 'active' : ''}
+              >
+                WPM(Highest to lowest)
+              </Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown>
+        ) : (
+          ''
+        )}
+        {stats?.length ? (
+          <Button
+            variant="flush"
+            onClick={() => {
+              if (window.confirm('Clear all Stats')) {
+                dispatch(removeAllStats());
+              }
+            }}
+          >
+            <div className="clear">
+              <IonIcon name="close-circle-outline" size="large" data-testid="reset" />
+              <p>Clear All Rounds</p>
+            </div>
+          </Button>
         ) : (
           ''
         )}
