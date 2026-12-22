@@ -14,11 +14,13 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
   const dispatch = useAppDispatch();
   const mode: TextMode = useAppSelector((state) => state.text.mode);
   const [stats, setStats] = useState<RecentStat[]>([]);
-  useEffect(() => {
-    setStats(recentStats);
-  }, [recentStats]);
   const [activeItem, setActiveItem] = useState('default');
   const [currentPage, setCurrentPage] = useState(1);
+  useEffect(() => {
+    setStats(recentStats);
+    setActiveItem('default');
+    setCurrentPage(1);
+  }, [recentStats]);
   const itemsPerPage = 9;
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
@@ -41,28 +43,33 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
         [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(a.acc) - Number(b.acc))
       );
       setActiveItem('AccLowToHigh');
+      setCurrentPage(1);
     },
     sortAccHighToLow: () => {
       setStats(
         [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(b.acc) - Number(a.acc))
       );
       setActiveItem('AccHighToLow');
+      setCurrentPage(1);
     },
     sortWpmLowToHigh: () => {
       setStats(
         [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(a.wpm) - Number(b.wpm))
       );
       setActiveItem('WpmLowToHigh');
+      setCurrentPage(1);
     },
     sortWpmHighToLow: () => {
       setStats(
         [...recentStats].sort((a: RecentStat, b: RecentStat) => Number(b.wpm) - Number(a.wpm))
       );
       setActiveItem('WpmHighToLow');
+      setCurrentPage(1);
     },
     sortDefault: () => {
       setStats(recentStats);
       setActiveItem('default');
+      setCurrentPage(1);
     }
   };
 
@@ -75,7 +82,7 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
           margin: '1rem 1rem auto auto',
           float: 'left'
         }}
-        className={index === 0 && currentPage === 1 ? 'most-recent-stat' : ''}
+        className={stat === recentStats[0] ? 'most-recent-stat' : ''}
       >
         <Card.Header>
           <p>{stat?.timeDateStamp}</p>
