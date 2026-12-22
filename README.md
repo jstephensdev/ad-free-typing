@@ -4,14 +4,12 @@
 
 ## Technology Used
 
-1. TypeScript and React, built with Vite and tested with Vitest
-   1. https://vite.dev/guide/
-   2. https://vitest.dev/guide/
-2. Redux with Redux Toolkit
-3. Faker for text generation
-4. Ionicons for icons
-5. React Bootstrap for the progress bar and dropdowns
-6. localStorage for saved rounds and settings
+- **TypeScript and React**, built with [Vite](https://vite.dev/guide/) and tested with [Vitest](https://vitest.dev/guide/)
+- **Redux Toolkit** for state management
+- **Faker** for text generation
+- **Ionicons** for icons
+- **React Bootstrap** for the progress bar and dropdowns
+- **localStorage** for saved rounds and settings
 
 ## Running with Docker
 
@@ -19,9 +17,9 @@ The app is run, tested and built in Docker, so Node.js and npm are not needed on
 
 ### Prerequisites
 
-1. Git
-2. Docker, installed and running
-3. Port 3000 free
+- Git
+- Docker, installed and running
+- Port 3000 free
 
 The commands below are for a macOS or Linux shell, run from the project folder.
 
@@ -68,13 +66,19 @@ Changes saved under `src` appear in the running app.
 docker run --rm --entrypoint npm adfreetyping test
 ```
 
+### Check the code with ESLint
+
+```bash
+docker run --rm --entrypoint npm adfreetyping run lint
+```
+
 ### Run the production build
 
 ```bash
 docker run --rm --entrypoint npm adfreetyping run build
 ```
 
-This checks that the app builds. The output is discarded when the container exits.
+This runs ESLint and the type check, then builds the app. The output is discarded when the container exits.
 
 The image starts with `npm start`, so `--entrypoint npm` is needed to run any other npm script.
 
@@ -104,80 +108,79 @@ docker ps
 
 ## Completed Features
 
-1. On-screen keyboard that highlights the key being pressed
-2. Duration, WPM, accuracy and error rate for each round
-3. Text generation with Faker
-4. Six text modes: Words, Numbers, Lorem Ipsum Sentences, Alphanumeric, Phrases and Easy Phrases
-5. Recent rounds saved in localStorage, with date and time
-6. Sorting recent rounds by accuracy or WPM
-7. Clearing all saved rounds
-8. Client-side routing with Redux
-9. Dockerfile and Docker instructions
+- On-screen keyboard that highlights the key being pressed
+- Duration, WPM, accuracy and error rate for each round
+- Text generation with Faker
+- Six text modes: Words, Numbers, Lorem Ipsum Sentences, Alphanumeric, Phrases and Easy Phrases
+- Recent rounds saved in localStorage, with date and time
+- Sorting recent rounds by accuracy or WPM
+- Clearing all saved rounds
+- Client-side routing with Redux
+- Dockerfile and Docker instructions
 
 ## Incomplete Features
 
-1. Database connection (MySQL or PostgreSQL)
+- Database connection (MySQL or PostgreSQL)
 
 ## Known Bugs
 
-1. The timer takes a second to catch up after the page has been hidden
-2. A key stays highlighted if you switch windows while holding it
+- The timer takes a second to catch up after the page has been hidden
+- A key stays highlighted if you switch windows while holding it
 
 ## Resources
 
-1. Key press detection hook
+### Key press detection
 
-   1. https://betterprogramming.pub/create-a-typing-game-with-react-hooks-usekeypress-and-faker-28bbc7919820
+- [Create a typing game with React Hooks, useKeyPress and Faker](https://betterprogramming.pub/create-a-typing-game-with-react-hooks-usekeypress-and-faker-28bbc7919820)
 
-2. Timer
+### Timer
 
-   1. https://upmostly.com/tutorials/setinterval-in-react-components-using-hooks
+- [setInterval in React components using Hooks](https://upmostly.com/tutorials/setinterval-in-react-components-using-hooks)
 
-3. Text generation
+### Text generation
 
-   1. https://github.com/faker-js/faker
-   2. https://fakerjs.dev/api/
+- [Faker on GitHub](https://github.com/faker-js/faker)
+- [Faker API](https://fakerjs.dev/api/)
 
-4. Icons
+### Icons
 
-   1. https://www.npmjs.com/package/@reacticons/ionicons
+- [@reacticons/ionicons](https://www.npmjs.com/package/@reacticons/ionicons)
 
-5. State management
+### State management
 
-   1. https://redux-toolkit.js.org/
-   2. https://redux.js.org/tutorials/essentials/part-1-overview-concepts
-   3. https://redux.js.org/tutorials/essentials/part-2-app-structure
-   4. Immer, which lets reducers use mutating logic: https://immerjs.github.io/immer/
+- [Redux Toolkit](https://redux-toolkit.js.org/)
+- [Redux Essentials, part 1: overview and concepts](https://redux.js.org/tutorials/essentials/part-1-overview-concepts)
+- [Redux Essentials, part 2: app structure](https://redux.js.org/tutorials/essentials/part-2-app-structure)
+- [Immer](https://immerjs.github.io/immer/), which lets reducers use mutating logic
 
-6. Tests
+### Tests
 
-   1. https://redux.js.org/usage/writing-tests
-   2. https://marek-rozmus.medium.com/mocking-window-object-d316050ae7a5
+- [Writing tests for Redux](https://redux.js.org/usage/writing-tests)
+- [Mocking the window object](https://marek-rozmus.medium.com/mocking-window-object-d316050ae7a5)
 
-7. Routing
+### Routing
 
-   1. https://read.reduxbook.com/markdown/part2/09-routing.html
-   2. https://codesandbox.io/s/4ryppz540
-   3. https://jamesknelson.com/even-need-routing-library/
-   4. https://developer.mozilla.org/en-US/docs/Web/API/History/pushState
-   5. https://developer.mozilla.org/en-US/docs/Web/API/History_API
-   6. https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API
-   7. https://create-react-app.dev/docs/deployment/#netlify
+- [Routing with Redux](https://read.reduxbook.com/markdown/part2/09-routing.html)
+- [Routing example on CodeSandbox](https://codesandbox.io/s/4ryppz540)
+- [Do you even need a routing library?](https://jamesknelson.com/even-need-routing-library/)
+- MDN: [History.pushState()](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState), [History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API) and [Working with the History API](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API)
+- [Deploying to Netlify with client-side routing](https://create-react-app.dev/docs/deployment/#netlify)
 
-8. Accessibility
+### Accessibility
 
-   1. https://reactjs.org/docs/accessibility.html
+- [Accessibility in React](https://reactjs.org/docs/accessibility.html)
 
-9. Bootstrap
+### Bootstrap
 
-   1. https://react-bootstrap.github.io/getting-started/introduction/
-   2. https://create-react-app.dev/docs/adding-bootstrap
+- [React Bootstrap introduction](https://react-bootstrap.github.io/getting-started/introduction/)
+- [Adding Bootstrap to a React app](https://create-react-app.dev/docs/adding-bootstrap)
 
-10. TypeScript & React
+### TypeScript and React
 
-    1. https://blog.logrocket.com/how-use-typescript-react-tutorial-examples/
+- [Using TypeScript with React: tutorial and examples](https://blog.logrocket.com/how-use-typescript-react-tutorial-examples/)
 
-11. Docker
-    1. https://hub.docker.com/search?q=
-    2. https://github.com/docker/awesome-compose/blob/master/react-nginx/Dockerfile
-    3. https://www.docker.com/blog/how-to-use-the-official-nginx-docker-image/
+### Docker
+
+- [Docker Hub](https://hub.docker.com/search?q=)
+- [Example React and nginx Dockerfile](https://github.com/docker/awesome-compose/blob/master/react-nginx/Dockerfile)
+- [How to use the official nginx Docker image](https://www.docker.com/blog/how-to-use-the-official-nginx-docker-image/)
