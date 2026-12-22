@@ -32,14 +32,14 @@ This, https://adfreetyping.netlify.app/, is a typing practice app based on my fa
 ## Completed Features
 
 1. Keyboard plus keys light up when key pressed matches keyboard key
-2. Calculating and displaying duraction, wpm, acc, and error rate
+2. Calculating and displaying duration, wpm, acc, and error rate
 3. Text generation with faker
-4. 6 differet text modes
+4. 6 different text modes
 5. Store stats in localstorage
 6. Clear all stats in localstorage
 7. client side routing with redux
 8. add date and time to rounds
-9.  docker file plus start guide
+9. docker file plus start guide
 10. ability to sort stats
 
 ## Incomplete Features
