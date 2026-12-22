@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { currentTime } from '../../services/currentTime';
+import { readStorage, writeStorage } from '../../services/storage';
 import { TextMode } from './textSlice';
 
 export interface RecentStat {
@@ -21,9 +22,14 @@ export interface StatState {
   recentStats: RecentStat[];
 }
 
-if (localStorage.getItem('recentStats') === null) {
-  localStorage.setItem('recentStats', JSON.stringify([]));
-}
+const readRecentStats = (): RecentStat[] => {
+  try {
+    const saved: unknown = JSON.parse(readStorage('recentStats') ?? '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+};
 
 const initialState: StatState = {
   startTime: 0,
@@ -32,7 +38,7 @@ const initialState: StatState = {
   wpm: '00.00',
   acc: '000.00',
   errorRate: '000.00',
-  recentStats: JSON.parse(localStorage.getItem('recentStats') ?? ''),
+  recentStats: readRecentStats()
 };
 
 export const StartTimeSlice = createSlice({
@@ -75,26 +81,17 @@ export const StartTimeSlice = createSlice({
         duration: state.duration,
         wpm: state.wpm,
         acc: state.acc,
-        errorRate:
-          state.acc === '000.00'
-            ? '000.00'
-            : (100 - Number(state.acc)).toFixed(2),
+        errorRate: state.acc === '000.00' ? '000.00' : (100 - Number(state.acc)).toFixed(2),
         timeDateStamp:
-          month +
-          '/' +
-          day +
-          '/' +
-          year +
-          ' ' +
-          new Date(currentTime()).toLocaleTimeString('en-US'),
+          month + '/' + day + '/' + year + ' ' + new Date(currentTime()).toLocaleTimeString('en-US')
       });
-      localStorage.setItem('recentStats', JSON.stringify(state.recentStats));
+      writeStorage('recentStats', JSON.stringify(state.recentStats));
     },
     removeAllStats: (state) => {
-      localStorage.setItem('recentStats', JSON.stringify([]));
+      writeStorage('recentStats', JSON.stringify([]));
       state.recentStats = [];
-    },
-  },
+    }
+  }
 });
 
 export const {
@@ -105,7 +102,7 @@ export const {
   resetStats,
   setDuration,
   setRecentStat,
-  removeAllStats,
+  removeAllStats
 } = StartTimeSlice.actions;
 
 export default StartTimeSlice.reducer;

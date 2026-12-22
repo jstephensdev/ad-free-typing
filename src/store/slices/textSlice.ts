@@ -7,6 +7,7 @@ import {
   fakerNumbers,
   phrases
 } from '../../services/text';
+import { readStorage, writeStorage } from '../../services/storage';
 
 export interface TextState {
   mode: TextMode;
@@ -53,7 +54,7 @@ export const newTextByMode = (mode: TextMode): string => {
   return text;
 };
 
-const savedMode = localStorage.getItem('textOption') as TextMode;
+const savedMode = readStorage('textOption') as TextMode;
 const initialMode = modes.includes(savedMode) ? savedMode : TextMode.words;
 const initialText = newTextByMode(initialMode);
 
@@ -72,7 +73,7 @@ export const TextSlice = createSlice({
   reducers: {
     setText: (state, action: PayloadAction<TextMode>) => {
       const textToSet = newTextByMode(action.payload);
-      localStorage.setItem('textOption', action.payload);
+      writeStorage('textOption', action.payload);
       state.mode = action.payload;
       state.text = textToSet;
       state.incomingChars = textToSet.substring(1);
