@@ -48,6 +48,15 @@ button.ionIcon {
   color: black;
 }
 
+.credits-link {
+  margin: 5px;
+  color: #595959;
+}
+
+.credits-link:hover {
+  color: black;
+}
+
 /* Icon */
 
 .icon {
