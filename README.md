@@ -1,17 +1,17 @@
 # Ad Free Typing
 
-This, https://adfreetyping.netlify.app/, is a typing practice app based on my favorite practice typing site https://www.keybr.com/.
+[Ad Free Typing](https://adfreetyping.netlify.app/) is a typing practice app based on [keybr.com](https://www.keybr.com/), my favorite typing practice site.
 
 ## Technology Used
 
-1. TypeScript & React
+1. TypeScript and React, set up with Create React App
    1. https://create-react-app.dev/docs/adding-typescript/
-   2. npx create-react-app my-app --template typescript
-2. Redux with Redux-ToolKit
+   2. `npx create-react-app my-app --template typescript`
+2. Redux with Redux Toolkit
 3. Faker for text generation
-4. IonIcons for icons
-5. React Bootstrap for progress bar and dropdown
-6. localstorage
+4. Ionicons for icons
+5. React Bootstrap for the progress bar and dropdowns
+6. localStorage for saved rounds and settings
 
 ## Running with Docker
 
@@ -94,57 +94,57 @@ docker ps
 
 ## Completed Features
 
-1. Keyboard plus keys light up when key pressed matches keyboard key
-2. Calculating and displaying duration, wpm, acc, and error rate
-3. Text generation with faker
-4. 6 different text modes
-5. Store stats in localstorage
-6. Clear all stats in localstorage
-7. client side routing with redux
-8. add date and time to rounds
-9. docker file plus start guide
-10. ability to sort stats
+1. On-screen keyboard that highlights the key being pressed
+2. Duration, WPM, accuracy and error rate for each round
+3. Text generation with Faker
+4. Six text modes: Words, Numbers, Lorem Ipsum Sentences, Alphanumeric, Phrases and Easy Phrases
+5. Recent rounds saved in localStorage, with date and time
+6. Sorting recent rounds by accuracy or WPM
+7. Clearing all saved rounds
+8. Client-side routing with Redux
+9. Dockerfile and Docker instructions
 
 ## Incomplete Features
 
-1. db connection, either mysql or postgresql
+1. Database connection (MySQL or PostgreSQL)
 
-## Bugs
+## Known Bugs
 
-1. timer takes a second to catch up, after it is hidden
+1. The timer takes a second to catch up after the page has been hidden
+2. A key stays highlighted if you switch windows while holding it
 
 ## Resources
 
-1. key press detection hook
+1. Key press detection hook
 
    1. https://betterprogramming.pub/create-a-typing-game-with-react-hooks-usekeypress-and-faker-28bbc7919820
 
-2. timer:
+2. Timer
 
    1. https://upmostly.com/tutorials/setinterval-in-react-components-using-hooks
 
-3. text generation:
+3. Text generation
 
    1. https://github.com/faker-js/faker
    2. https://fakerjs.dev/api/
 
-4. icons:
+4. Icons
 
    1. https://www.npmjs.com/package/@reacticons/ionicons
 
-5. state managment:
+5. State management
 
    1. https://redux-toolkit.js.org/
    2. https://redux.js.org/tutorials/essentials/part-1-overview-concepts
    3. https://redux.js.org/tutorials/essentials/part-2-app-structure
-   4. tool behind the scenes that allows for writing mutating logic https://immerjs.github.io/immer/
+   4. Immer, which lets reducers use mutating logic: https://immerjs.github.io/immer/
 
-6. tests:
+6. Tests
 
    1. https://redux.js.org/usage/writing-tests
    2. https://marek-rozmus.medium.com/mocking-window-object-d316050ae7a5
 
-7. routing:
+7. Routing
 
    1. https://read.reduxbook.com/markdown/part2/09-routing.html
    2. https://codesandbox.io/s/4ryppz540
@@ -154,11 +154,11 @@ docker ps
    6. https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API
    7. https://create-react-app.dev/docs/deployment/#netlify
 
-8. accessibility:
+8. Accessibility
 
    1. https://reactjs.org/docs/accessibility.html
 
-9. bootstrap
+9. Bootstrap
 
    1. https://react-bootstrap.github.io/getting-started/introduction/
    2. https://create-react-app.dev/docs/adding-bootstrap
