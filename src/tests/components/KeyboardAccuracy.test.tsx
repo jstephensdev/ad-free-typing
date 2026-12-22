@@ -3,18 +3,19 @@ import { Provider } from 'react-redux';
 import { store } from '../../store/store';
 import { Keyboard } from '../../components/Keyboard/Keyboard';
 import { Stats } from '../../components/Stats';
-import { removeAllStats, resetStats } from '../../store/slices/statsSlice';
-import { setText, TextMode } from '../../store/slices/textSlice';
+import { removeAllStats } from '../../store/slices/statsSlice';
+import { startNewRound } from '../../store/roundActions';
+import { selectAccuracy } from '../../store/roundSelectors';
+import { TextMode } from '../../store/slices/roundSlice';
 import { mockFakerWords } from '../../setupTests';
 
 const press = (...keys: string[]) => keys.forEach((key) => fireEvent.keyDown(window, { key }));
-const accuracy = () => store.getState().stats.acc;
+const accuracy = () => selectAccuracy(store.getState());
 
 beforeEach(() => {
   mockFakerWords.mockReturnValue('abcd');
   store.dispatch(removeAllStats());
-  store.dispatch(resetStats());
-  store.dispatch(setText(TextMode.words));
+  store.dispatch(startNewRound(TextMode.words));
 });
 
 const setup = () =>
@@ -50,10 +51,10 @@ test('counts mistakes before the first correct key without starting the clock', 
   press('x');
   expect(screen.getByText('0.00%')).toBeInTheDocument();
   expect(screen.getByText('100.00%')).toHaveClass('error-rate');
-  expect(store.getState().stats.startTime).toBe(0);
+  expect(store.getState().round.startTime).toBe(0);
   press('a');
   expect(accuracy()).toBe('50.00');
-  expect(store.getState().stats.startTime).toBeGreaterThan(0);
+  expect(store.getState().round.startTime).toBeGreaterThan(0);
 });
 
 test('counts the wrong case as a mistake', () => {

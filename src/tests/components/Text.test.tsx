@@ -28,3 +28,8 @@ test('renders incoming char', () => {
   const incomingChars = screen.getByLabelText('');
   expect(incomingChars).toBeInTheDocument();
 });
+
+test('repeats the text to fill the line', () => {
+  setup();
+  expect(screen.getByLabelText('akerWords')).toHaveTextContent('akerWords fakerWords');
+});

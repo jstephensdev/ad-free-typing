@@ -6,13 +6,12 @@ import { useAppSelector } from './hooks/useReduxHooks';
 
 export const App = () => {
   const pathname = useAppSelector((state) => state.routing.pathname);
-  const recentStats = useAppSelector((state) => state.stats.recentStats);
   let component;
 
   if (pathname === '/') {
     component = <Main />;
   } else if (pathname === '/recentStats') {
-    component = <RecentStats recentStats={recentStats} />;
+    component = <RecentStats />;
   } else {
     component = <div>404</div>;
   }

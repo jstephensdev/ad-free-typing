@@ -2,11 +2,11 @@ import { fireEvent, render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { store } from '../../store/store';
 import { Keyboard } from '../../components/Keyboard/Keyboard';
-import { setText, TextMode } from '../../store/slices/textSlice';
+import { startNewRound } from '../../store/roundActions';
+import { TextMode } from '../../store/slices/roundSlice';
 import { mockFakerWords } from '../../setupTests';
 import { currentTime } from '../../services/currentTime';
 import { removeAllStats } from '../../store/slices/statsSlice';
-import { setUrl } from '../../store/slices/routingSlice';
 
 vi.mock('../../services/currentTime', () => ({
   currentTime: vi.fn()
@@ -14,7 +14,7 @@ vi.mock('../../services/currentTime', () => ({
 
 test('ends the round on the last correct character', () => {
   mockFakerWords.mockReturnValue('ab');
-  store.dispatch(setText(TextMode.words));
+  store.dispatch(startNewRound(TextMode.words));
   render(
     <Provider store={store}>
       <Keyboard />
@@ -33,9 +33,8 @@ test('ends the round on the last correct character', () => {
 test('counts the final word and times the round to its last character', () => {
   const now = vi.mocked(currentTime);
   store.dispatch(removeAllStats());
-  store.dispatch(setUrl('/'));
   mockFakerWords.mockReturnValue('ab cd');
-  store.dispatch(setText(TextMode.words));
+  store.dispatch(startNewRound(TextMode.words));
   render(
     <Provider store={store}>
       <Keyboard />

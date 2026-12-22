@@ -1,12 +1,18 @@
 import ProgressBar from 'react-bootstrap/ProgressBar';
 import { useAppSelector } from '../hooks/useReduxHooks';
+import {
+  selectAccuracy,
+  selectErrorRate,
+  selectProgress,
+  selectWpm
+} from '../store/roundSelectors';
 import { Timer } from './Timer';
 
 export const Stats = (): JSX.Element => {
-  const wpm = useAppSelector((state) => state.stats.wpm);
-  const acc = useAppSelector((state) => state.stats.acc);
-  const text = useAppSelector((state) => state.text.text);
-  const outgoingChars = useAppSelector((state) => state.text.outgoingChars);
+  const wpm = useAppSelector(selectWpm);
+  const acc = useAppSelector(selectAccuracy);
+  const errorRate = useAppSelector(selectErrorRate);
+  const progress = useAppSelector(selectProgress);
 
   return (
     <section className="stats">
@@ -26,12 +32,10 @@ export const Stats = (): JSX.Element => {
         </span>
         <span>
           {` | Error Rate: `} &nbsp;
-          <span className="error-rate">{`${
-            acc === '000.00' ? '000.00' : (100 - Number(acc)).toFixed(2)
-          }%`}</span>
+          <span className="error-rate">{`${errorRate}%`}</span>
         </span>
       </div>
-      <ProgressBar variant="success" now={(outgoingChars.length / text.length) * 100} />
+      <ProgressBar variant="success" now={progress} />
     </section>
   );
 };
