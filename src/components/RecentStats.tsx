@@ -82,7 +82,7 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
           margin: '1rem 1rem auto auto',
           float: 'left'
         }}
-        className={index === 0 && currentPage === 1 ? 'most-recent-stat' : ''}
+        className={stat === recentStats[0] ? 'most-recent-stat' : ''}
       >
         <Card.Header>
           <p>{stat?.timeDateStamp}</p>

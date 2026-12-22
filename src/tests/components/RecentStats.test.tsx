@@ -137,3 +137,16 @@ test('clearing all rounds resets the sort and page', () => {
   expect(screen.getByText('Page 1 of 1')).toBeInTheDocument();
   expect(highlightedSort()).toBe('Recent to Least Recent');
 });
+
+test('the border stays on the most recent round after sorting', () => {
+  renderList(makeRounds(20));
+  const marked = () => document.querySelector('.most-recent-stat')?.textContent;
+  expect(marked()).toContain('round 0');
+
+  sortByWpm();
+  expect(marked()).toBeUndefined();
+
+  click('Next');
+  click('Next');
+  expect(marked()).toContain('round 0');
+});
