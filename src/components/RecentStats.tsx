@@ -136,25 +136,25 @@ export const RecentStats = ({ recentStats }: Props): JSX.Element => {
                 onClick={() => filterBy.sortAccLowToHigh()}
                 className={activeItem === 'AccLowToHigh' ? 'active' : ''}
               >
-                Accurracy (Lowest to Hightest)
+                Accuracy (Lowest to Highest)
               </Dropdown.Item>
               <Dropdown.Item
                 onClick={() => filterBy.sortAccHighToLow()}
                 className={activeItem === 'AccHighToLow' ? 'active' : ''}
               >
-                Accurracy(Highest to lowest)
+                Accuracy (Highest to Lowest)
               </Dropdown.Item>
               <Dropdown.Item
                 onClick={() => filterBy.sortWpmLowToHigh()}
                 className={activeItem === 'WpmLowToHigh' ? 'active' : ''}
               >
-                WPM(Lowest to Highest)
+                WPM (Lowest to Highest)
               </Dropdown.Item>
               <Dropdown.Item
                 onClick={() => filterBy.sortWpmHighToLow()}
                 className={activeItem === 'WpmHighToLow' ? 'active' : ''}
               >
-                WPM(Highest to lowest)
+                WPM (Highest to Lowest)
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
