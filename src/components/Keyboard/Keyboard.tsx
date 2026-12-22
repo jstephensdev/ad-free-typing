@@ -59,11 +59,8 @@ export const Keyboard = (): JSX.Element => {
         dispatch(setDuration(formatDuration(currentTime() - startTime)));
       }
     }
-    if (
-      updatedOutgoingChars.length <= updatedTypedChars.length &&
-      updatedOutgoingChars.length > 0 &&
-      key.length === 1
-    ) {
+    // keys such as Shift and Backspace are not typed characters
+    if (key.length === 1) {
       dispatch(setTypedChars(updatedTypedChars));
       dispatch(setAcc(((updatedOutgoingChars.length * 100) / updatedTypedChars.length).toFixed(2)));
     }
@@ -75,6 +72,12 @@ export const Keyboard = (): JSX.Element => {
     }
   });
 
+  // the letter keys are named in lowercase
+  const pressedName = keyPressed.length === 1 ? keyPressed.toLowerCase() : keyPressed;
+  const isPressed = ({ name, key }: key): boolean =>
+    pressedName === key ||
+    (Array.isArray(name) ? name.includes(pressedName) : pressedName === name);
+
   return (
     <section>
       <div className="keyboard">
@@ -82,14 +85,7 @@ export const Keyboard = (): JSX.Element => {
           <div className="keyboard-row" key={index}>
             {row.map((key: key) => (
               <div
-                className={
-                  keyPressed === key.name ||
-                  keyPressed === key?.key ||
-                  (Array.isArray(key.name) && keyPressed === key.name[0]) ||
-                  (Array.isArray(key.name) && keyPressed === key.name[1])
-                    ? key.class + ' key-pressed'
-                    : key.class
-                }
+                className={isPressed(key) ? key.class + ' key-pressed' : key.class}
                 key={`${key.id} + ${key.name}`}
               >
                 {Array.isArray(key.name) ? (
