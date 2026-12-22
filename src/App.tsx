@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Header } from './components/Header';
+import { Footer } from './components/Footer';
 import { Main } from './components/Main';
 import { RecentStats } from './components/RecentStats';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -31,7 +32,8 @@ export const App = () => {
   return (
     <ErrorBoundary>
       <Header />
-      <section className="app">{component}</section>
+      <main className="app">{component}</main>
+      <Footer />
     </ErrorBoundary>
   );
 };

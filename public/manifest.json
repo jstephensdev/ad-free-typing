@@ -1,8 +1,8 @@
 {
-    "short_name": "Ad Free Typing",
-    "name": "Ad Free Typing React App",
-    "start_url": ".",
-    "display": "standalone",
-    "theme_color": "#000000",
-    "background_color": "#ffffff"
+  "short_name": "Ad Free Typing",
+  "name": "Ad Free Typing React App",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#fff8ec",
+  "background_color": "#fff8ec"
 }

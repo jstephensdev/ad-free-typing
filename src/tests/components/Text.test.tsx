@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { store } from '../../store/store';
 import { Text } from '../../components/Text';
+import { startNewRound, typeKey } from '../../store/roundActions';
+import { TextMode } from '../../store/slices/roundSlice';
 
 const setup = () => {
   render(
@@ -29,7 +31,21 @@ test('renders incoming char', () => {
   expect(incomingChars).toBeInTheDocument();
 });
 
-test('repeats the text to fill the line', () => {
+test('shows the whole text once, so upcoming words can be read ahead', () => {
   setup();
-  expect(screen.getByLabelText('akerWords')).toHaveTextContent('akerWords fakerWords');
+  expect(document.querySelector('.text-lines')).toHaveTextContent(/^fakerWords$/);
+});
+
+test('marks the current character after a mistake until the next round', () => {
+  store.dispatch(startNewRound(TextMode.words));
+  setup();
+  expect(document.querySelector('.mistake')).not.toBeInTheDocument();
+  act(() => {
+    store.dispatch(typeKey('x'));
+  });
+  expect(document.querySelector('.mistake')).toHaveTextContent('f');
+  act(() => {
+    store.dispatch(startNewRound());
+  });
+  expect(document.querySelector('.mistake')).not.toBeInTheDocument();
 });

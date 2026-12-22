@@ -15,6 +15,9 @@ export const selectProgress = ({ round }: RootState): number =>
 export const selectIsFinished = ({ round }: RootState): boolean =>
   round.position === round.text.length;
 
+export const selectMistakeCount = ({ round }: RootState): number =>
+  round.typedCount - round.position;
+
 const selectWordCount = (state: RootState): number => {
   const { text, position } = state.round;
   // a word is finished once the next character is a space, or the text ends

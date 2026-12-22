@@ -1,4 +1,4 @@
-import { Button, ListGroup, Card, Dropdown } from 'react-bootstrap';
+import { Dropdown } from 'react-bootstrap';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../hooks/useReduxHooks';
 import { startNewRound } from '../store/roundActions';
@@ -48,56 +48,46 @@ export const RecentStats = (): JSX.Element => {
 
   const renderStats = () => {
     return currentItems.map((stat, index) => (
-      <Card
+      <article
         key={index}
-        style={{
-          width: '18rem',
-          margin: '1rem 1rem auto auto',
-          float: 'left'
-        }}
-        className={stat === recentStats[0] ? 'most-recent-stat' : ''}
+        className={stat === recentStats[0] ? 'round-card most-recent-stat' : 'round-card'}
       >
-        <Card.Header>
-          <p>{stat?.timeDateStamp}</p>
-        </Card.Header>
-        <ListGroup variant="flush">
-          <ListGroup.Item>
-            <span>Option: </span>
-            <span className="mode">{stat?.mode}</span>
-          </ListGroup.Item>
-          <ListGroup.Item>
-            <span>Duration: </span>
-            <span className="duration">{stat?.duration}</span>
-          </ListGroup.Item>
-          <ListGroup.Item>
-            <span>WPM: </span>
-            <span className="wpm">{stat?.wpm}</span>
-          </ListGroup.Item>
-          <ListGroup.Item>
-            <span>ACC: </span>
-            <span className="acc">{stat?.acc}%</span>
-          </ListGroup.Item>
-          <ListGroup.Item>
-            <span>Error Rate: </span>
-            <span className="error-rate">{stat?.errorRate}%</span>
-          </ListGroup.Item>
-        </ListGroup>
-      </Card>
+        <header>
+          <span className="mode">{stat.mode}</span>
+          <span className="round-date">{stat.timeDateStamp}</span>
+        </header>
+        <div className="round-values">
+          <div>
+            <span className="stat-label">WPM</span>
+            <span className="wpm">{stat.wpm}</span>
+          </div>
+          <div>
+            <span className="stat-label">Accuracy</span>
+            <span className="acc">{stat.acc}%</span>
+          </div>
+          <div>
+            <span className="stat-label">Duration</span>
+            <span className="duration">{stat.duration}</span>
+          </div>
+          <div>
+            <span className="stat-label">Error rate</span>
+            <span className="error-rate">{stat.errorRate}%</span>
+          </div>
+        </div>
+      </article>
     ));
   };
 
   return (
     <>
-      <div className="statFunctions">
-        <Button variant="flush" onClick={() => dispatch(startNewRound())}>
-          <div className="ionIcon">
-            <Icon name="arrow-back-circle-outline" />
-            <p>New Round</p>
-          </div>
-        </Button>
+      <div className="stat-functions">
+        <button className="pill-button primary" onClick={() => dispatch(startNewRound())}>
+          <Icon name="refresh-outline" size="1.25rem" />
+          New Round
+        </button>
         {stats.length > 1 ? (
           <Dropdown>
-            <Dropdown.Toggle variant="secondary" id="dropdown-basic" style={{ margin: '20px' }}>
+            <Dropdown.Toggle variant="none" id="dropdown-basic" className="pill-button">
               Sort By
             </Dropdown.Toggle>
             <Dropdown.Menu>
@@ -116,32 +106,33 @@ export const RecentStats = (): JSX.Element => {
           ''
         )}
         {stats.length ? (
-          <Button variant="flush" onClick={clearStats}>
-            <div className="clear">
-              <Icon name="close-circle-outline" />
-              <p>Clear All Rounds</p>
-            </div>
-          </Button>
+          <button className="pill-button danger" onClick={clearStats}>
+            <Icon name="close-circle-outline" size="1.25rem" />
+            Clear All Rounds
+          </button>
         ) : (
           ''
         )}
       </div>
-      <div className="statsContainer">
-        {stats.length ? renderStats() : <div>Complete a round</div>}
-      </div>
+      {stats.length ? (
+        <div className="round-cards">{renderStats()}</div>
+      ) : (
+        <div className="no-rounds">Complete a round</div>
+      )}
       {stats.length ? (
         <div className="pagination">
-          <span style={{ marginRight: '10px' }}>
-            Page {currentPage} of {totalPages}
-          </span>
           <button
-            style={{ marginRight: '10px' }}
+            className="pill-button"
             onClick={() => setCurrentPage(currentPage - 1)}
             disabled={currentPage === 1}
           >
             Previous
           </button>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
           <button
+            className="pill-button"
             onClick={() => setCurrentPage(currentPage + 1)}
             disabled={currentPage === totalPages}
           >

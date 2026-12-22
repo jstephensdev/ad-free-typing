@@ -16,13 +16,11 @@ export const Options = (): JSX.Element => {
   };
 
   return (
-    <div style={{ border: '1px solid black', borderRadius: '25px' }}>
-      <Dropdown>
-        <Dropdown.Toggle variant="none" id="dropdown-basic" style={{ border: '0px' }}>
-          {mode}
-        </Dropdown.Toggle>
-        <Dropdown.Menu>{renderRadioOptions(modes)}</Dropdown.Menu>
-      </Dropdown>
-    </div>
+    <Dropdown>
+      <Dropdown.Toggle variant="none" id="dropdown-basic" className="pill-button">
+        {mode}
+      </Dropdown.Toggle>
+      <Dropdown.Menu>{renderRadioOptions(modes)}</Dropdown.Menu>
+    </Dropdown>
   );
 };
