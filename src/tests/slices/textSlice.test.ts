@@ -5,9 +5,9 @@ import reducer, {
   setIncomingChars,
   setCurrentChar,
   setOutgoingChars,
-  setTypedChars,
+  setTypedChars
 } from '../../store/slices/textSlice';
-import { mockFakerNumbers } from '../../setupTests';
+import { mockFakerNumbers, mockPhrases } from '../../setupTests';
 
 let state: TextState;
 let initialState: TextState;
@@ -19,7 +19,7 @@ beforeEach(() => {
     mode: TextMode.words,
     outgoingChars: '',
     text: 'fakerWords',
-    typedChars: '',
+    typedChars: ''
   };
   initialState = state;
 });
@@ -35,34 +35,46 @@ test('setText should return the initial state per requested mode, currentChar, i
     mode: 'Numbers',
     currentChar: '4',
     incomingChars: '321 4321',
-    text: '4321 4321',
+    text: '4321 4321'
   });
 });
 
 test('setIncomingChars should return the initial state with mode, currentChar, incomingChars, ant text', () => {
   expect(reducer(initialState, setIncomingChars('test'))).toEqual({
     ...state,
-    incomingChars: 'test',
+    incomingChars: 'test'
   });
 });
 
 test('setCurrentChar should return the initial state with mode, currentChar, incomingChars, ant text', () => {
   expect(reducer(initialState, setCurrentChar('t'))).toEqual({
     ...state,
-    currentChar: 't',
+    currentChar: 't'
   });
 });
 
 test('setOutgoingChars should return the initial state with mode, currentChar, incomingChars, ant text', () => {
   expect(reducer(initialState, setOutgoingChars('e'))).toEqual({
     ...state,
-    outgoingChars: 'e',
+    outgoingChars: 'e'
   });
 });
 
 test('setTypedChars should return the initial state with mode, currentChar, incomingChars, ant text', () => {
   expect(reducer(initialState, setTypedChars('s'))).toEqual({
     ...state,
-    typedChars: 's',
+    typedChars: 's'
   });
+});
+
+test.each([
+  [TextMode.phrases, undefined, 'Text, test!'],
+  [TextMode.easyPhrases, 'easy', 'test test test']
+])('setText builds the text for %s with phrases', (mode, flag, text) => {
+  mockPhrases.mockImplementation((requested) =>
+    requested === 'easy' ? 'test test test' : 'Text, test!'
+  );
+
+  expect(reducer(initialState, setText(mode))).toMatchObject({ mode, text });
+  expect(mockPhrases.mock.calls[0][0]).toBe(flag);
 });
