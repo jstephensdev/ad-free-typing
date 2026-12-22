@@ -1,6 +1,7 @@
 import { currentTime } from '../services/currentTime';
 import { formatDuration } from '../services/formatDuration';
 import { formatTimestamp } from '../services/formatTimestamp';
+import { straightenPunctuation } from '../services/straightenPunctuation';
 import {
   selectAccuracy,
   selectErrorRate,
@@ -28,7 +29,7 @@ export const typeKey =
     if (key.length !== 1) {
       return;
     }
-    dispatch(keyTyped(key));
+    dispatch(keyTyped(straightenPunctuation(key)));
 
     const state = getState();
     if (!selectIsFinished(state)) {

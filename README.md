@@ -119,6 +119,8 @@ docker ps
 ## Completed Features
 
 - On-screen keyboard that highlights the key being pressed
+- Three lines of text, to read ahead while typing
+- Typing on phones and tablets with their own keyboard
 - Duration, WPM, accuracy and error rate for each round
 - Text generation with Faker
 - Six text modes: Words, Numbers, Lorem Ipsum Sentences, Alphanumeric, Phrases and Easy Phrases

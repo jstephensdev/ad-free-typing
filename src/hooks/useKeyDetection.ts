@@ -17,6 +17,12 @@ export const useKeyDetection = (callback: (key: string) => void): string => {
         return;
       }
 
+      // phone keyboards may not report the character, so it's read from the field instead
+      const inField = e.target instanceof HTMLInputElement;
+      if (inField && (e.isComposing || e.keyCode === 229)) {
+        return;
+      }
+
       const focused = document.activeElement;
       const focusedButton =
         focused instanceof HTMLElement && focused.matches(buttonSelector) ? focused : null;
@@ -31,6 +37,10 @@ export const useKeyDetection = (callback: (key: string) => void): string => {
       } else if (e.key.length === 1) {
         // a clicked button keeps focus, so release it or the next Space would press it again
         focusedButton?.blur();
+        // counted here, so keep it out of the field or it would count twice
+        if (inField) {
+          e.preventDefault();
+        }
       }
 
       // a held key counts once

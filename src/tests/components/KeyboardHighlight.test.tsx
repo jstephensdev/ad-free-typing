@@ -9,7 +9,8 @@ test.each([
   ['.', ['>.']],
   ['>', ['>.']],
   ['<', ['<,']],
-  ['Meta', ['Super']],
+  ['CapsLock', ['Caps']],
+  ['Shift', ['Shift', 'Shift']],
   [' ', ['Space']]
 ])('pressing "%s" highlights only its key', (key, highlighted) => {
   render(

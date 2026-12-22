@@ -40,14 +40,10 @@ const icons = {
       <path d="M216,496H184a24,24,0,0,1-24-24V40a24,24,0,0,1,24-24h32a24,24,0,0,1,24,24V472A24,24,0,0,1,216,496Z" />
     </>
   ),
-  'arrow-back-circle-outline': (
+  'refresh-outline': (
     <>
-      <polyline points="249.38 336 170 256 249.38 176" {...line} />
-      <line x1="181.03" y1="256" x2="342" y2="256" {...line} />
-      <path
-        d="M448,256c0-106-86-192-192-192S64,150,64,256s86,192,192,192S448,362,448,256Z"
-        {...circle}
-      />
+      <path d="M320,146s24.36-12-64-12A160,160,0,1,0,416,294" {...circle} strokeLinecap="round" />
+      <polyline points="256 58 336 138 256 218" {...line} />
     </>
   ),
   'close-circle-outline': (

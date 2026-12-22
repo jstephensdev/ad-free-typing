@@ -12,7 +12,7 @@ export const Header = (): JSX.Element => {
       <button className="title" onClick={() => dispatch(goTo('/'))}>
         Ad Free Typing
       </button>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
+      <div className="header-buttons">
         <button
           title="View Recent Stats"
           className="ionIcon"
@@ -21,7 +21,7 @@ export const Header = (): JSX.Element => {
           }
           data-testid="view-recent-stats"
         >
-          <Icon name="stats-chart" size="1.6rem" />
+          <Icon name="stats-chart" size="1.5rem" />
         </button>
         <button
           title="New Round"
@@ -29,7 +29,7 @@ export const Header = (): JSX.Element => {
           onClick={() => dispatch(startNewRound())}
           data-testid="new-round"
         >
-          <Icon name="arrow-back-circle-outline" />
+          <Icon name="refresh-outline" size="1.75rem" />
         </button>
         <a
           title="Github Repo Link"
@@ -39,11 +39,7 @@ export const Header = (): JSX.Element => {
           className="ionIcon"
           data-testid="github"
         >
-          <Icon name="logo-github" />
-        </a>
-        {/* a new tab, so that reading it doesn't interrupt a round */}
-        <a href="/credits.html" target="_blank" rel="noreferrer" className="credits-link">
-          Credits and licenses <span className="visually-hidden">(opens in a new tab)</span>
+          <Icon name="logo-github" size="1.75rem" />
         </a>
       </div>
     </header>

@@ -1,217 +1,471 @@
-.app {
-  display: flex;
-  text-align: center;
-  flex-direction: column;
-  align-items: center;
+:root {
+  --cream: #fff8ec;
+  --card: #ffffff;
+  --ink: #2b2150;
+  --ink-soft: #5b4b8a;
+  --line: #f3dfbd;
+  --yellow: #ffd23f;
+  --teal: #0f6e56;
+  --teal-bright: #3cc4a0;
+  --coral: #ff8a70;
+  --coral-dark: #a8321a;
+  --purple-light: #ded9ff;
 }
 
-/* Header & RecentStats */
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: ui-rounded, 'SF Pro Rounded', Nunito, 'Segoe UI', system-ui, sans-serif;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app,
+.app-header {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink-soft);
+  outline-offset: 2px;
+}
+
+/* Header & Footer */
 
 .app-header {
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  padding: 20px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .title {
-  margin: 0px;
-  background: none;
   border: none;
   padding: 0;
-  color: gray;
-  text-decoration: none;
-  cursor: pointer;
-  font-size: 30px;
+  background: none;
+  color: var(--ink);
+  font-size: 1.75rem;
   font-weight: bold;
 }
 
 .title:hover {
-  color: black;
+  color: var(--teal);
 }
 
-.ionIcon {
-  background: none;
-  border: none;
-  padding: 0;
-  color: gray;
-  cursor: pointer;
-  margin: 5px;
-}
-
-button.ionIcon {
+.header-buttons {
   display: flex;
 }
 
+/* 44px is large enough to tap */
+.ionIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  background: none;
+  color: var(--ink-soft);
+}
+
 .ionIcon:hover {
-  color: black;
+  background: var(--purple-light);
+  color: var(--ink);
 }
 
-.credits-link {
-  margin: 5px;
-  color: #595959;
+.app-footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
 }
 
-.credits-link:hover {
-  color: black;
+.app-footer a {
+  color: var(--ink-soft);
+}
+
+.app-footer a:hover {
+  color: var(--ink);
 }
 
 /* Icon */
 
 .icon {
-  display: inline-block;
+  display: inline-flex;
   box-sizing: content-box;
   fill: currentcolor;
   stroke: currentcolor;
 }
 
-/* RecentStats & ProgressBar */
+/* Buttons & menus */
 
-.pagination {
-  margin-bottom: 30px;
-  margin-top: 10px;
+.pill-button,
+.pill-button.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  border: 2px solid var(--purple-light);
+  border-radius: 22px;
+  padding: 0.25rem 1.1rem;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: bold;
 }
+
+.pill-button:hover:enabled,
+.pill-button.btn:hover,
+.pill-button.btn.show {
+  border-color: var(--ink-soft);
+  background: var(--purple-light);
+  color: var(--ink);
+}
+
+.pill-button:disabled {
+  opacity: 0.5;
+}
+
+.pill-button.primary {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
+.pill-button.danger {
+  border-color: var(--coral);
+  color: var(--coral-dark);
+}
+
+.dropdown-menu {
+  --bs-dropdown-border-color: var(--purple-light);
+  --bs-dropdown-border-radius: 1rem;
+  --bs-dropdown-link-color: var(--ink);
+  --bs-dropdown-link-hover-color: var(--ink);
+  --bs-dropdown-link-hover-bg: var(--purple-light);
+  --bs-dropdown-link-active-color: var(--ink);
+  --bs-dropdown-link-active-bg: var(--yellow);
+  --bs-dropdown-item-padding-y: 0.5rem;
+}
+
+/* Stats */
 
 .stats {
-  font-weight: bold;
-  font-size: 20px;
+  width: 100%;
 }
 
-.statsContainer {
+.stat-tiles {
   display: grid;
-  grid-template-columns: auto auto auto;
-  margin-bottom: 20px;
-  margin-left: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.statFunctions {
+.stat-tile {
   display: flex;
-  flex-direction: row;
-  margin-left: 2rem;
+  flex-direction: column;
+  border-radius: 1rem;
+  padding: 0.4rem;
+  background: var(--card);
+  font-size: 1.25rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
 }
 
-.duration {
-  text-shadow: 0 0 20px #6fbbd4;
+.stat-label {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: normal;
 }
 
-.wpm {
-  text-shadow: 0 0 20px #ffc600;
-}
-
-.acc {
-  text-shadow: 0 0 20px #00ff00;
-}
-
-.error-rate {
-  text-shadow: 0 0 20px red;
-}
-
-.clear {
-  background: none;
-  border: none;
-  padding: 0px;
-  color: lightcoral;
-  cursor: pointer;
-  margin: 5px;
-}
-
-.clear:hover {
-  color: red;
-}
-
-.mode {
-  text-shadow: 0 0 20px gray;
-}
-
-.most-recent-stat {
-  border-color: #ffc600;
-  box-shadow: 0 0 10px #ffc600;
-}
-/* makes it so the progress bar stays close to the same size when 
-the current stats are closed todo: find better way to do this  */
-.space {
-  width: 43.49rem;
+.progress {
+  --bs-progress-height: 0.6rem;
+  --bs-progress-bg: var(--line);
+  --bs-progress-bar-bg: var(--teal-bright);
+  --bs-progress-border-radius: 1rem;
 }
 
 /* Text */
 
 .text-section {
-  padding: 10px;
-  color: rgb(0, 0, 0, 0.7);
-  font-size: 40px;
+  position: relative;
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1rem 1.5rem;
+  background: var(--card);
+}
+
+.text-section:focus-within {
+  border-color: var(--ink-soft);
+}
+
+/* the height of three lines, which Text.tsx expects */
+.text-lines {
+  position: relative;
+  height: 9rem;
+  overflow: hidden;
+  font-size: 1.875rem;
+  line-height: 3rem;
+  text-align: left;
+  /* keeps the space at the end of a line visible while it is the current character */
+  white-space: break-spaces;
+  scroll-behavior: smooth;
 }
 
 .character-current {
-  background-color: #ffc600;
+  position: relative;
+  border-radius: 0.3rem;
+  background: var(--yellow);
 }
 
 .character-out {
-  color: silver;
+  color: var(--teal);
+}
+
+/* moves with left, since inline text can't be transformed */
+@keyframes mistake {
+  0%,
+  100% {
+    left: 0;
+  }
+  20%,
+  60% {
+    left: -3px;
+    background: var(--coral);
+  }
+  40%,
+  80% {
+    left: 3px;
+    background: var(--coral);
+  }
+}
+
+.mistake {
+  animation: mistake 0.3s;
+}
+
+.typing-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /* iPhones zoom in on fields with smaller text */
+  font-size: 1rem;
+}
+
+.tap-hint {
+  display: none;
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
 }
 
 /* Keyboard */
 
-.key-default {
-  display: flex;
-  align-items: center;
-  padding-left: 15px;
-  padding-right: 15px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  border: 3px solid black;
-  border-radius: 5px;
-  color: white;
-  background: rgb(0, 0, 0, 0.7);
-  margin-right: 5px;
-  font-size: 15px;
-}
-
-.key-double {
-  display: flex;
-  flex-direction: column;
-}
-
-.space-key {
-  display: flex;
-  flex-direction: column;
-  width: 80%;
-}
-
-.medium-key {
-  display: grid;
-  width: 20%;
-}
-
-.key-pressed {
-  transform: scale(1.1);
-  border-color: #ffc600;
-  box-shadow: 0 0 10px #ffc600;
-}
-
 .keyboard {
-  background: rgb(0, 0, 0, 0.7);
-  box-shadow: 0 0 20px gray;
-  border-radius: 5px;
-  padding: 20px;
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  border-radius: 1.25rem;
+  padding: clamp(0.4rem, 1.5vw, 1rem);
+  background: var(--purple-light);
 }
 
 .keyboard-row {
   display: flex;
-  flex-direction: row;
+  gap: clamp(0.15rem, 0.6vw, 0.4rem);
+}
+
+.key {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   justify-content: center;
-  margin: 5px;
+  align-items: center;
+  min-width: 0;
+  height: clamp(2.25rem, 6vw, 3.25rem);
+  overflow: hidden;
+  border-bottom: 4px solid rgb(43, 33, 80, 0.2);
+  border-radius: 0.6rem;
+  background: var(--card);
+  font-size: clamp(0.55rem, 1.6vw, 0.95rem);
+  line-height: 1.2;
 }
 
-/* Options */
-
-/* radio option size */
-input {
-  width: 16px;
-  height: 16px;
+.key-pressed {
+  border-bottom-color: transparent;
+  background: var(--yellow);
+  box-shadow: 0 0 0 3px var(--ink);
+  transform: translateY(2px);
 }
 
-input[type='radio'] {
-  vertical-align: baseline;
+/* Recent stats */
+
+.stat-functions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.round-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.round-card {
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1rem;
+  background: var(--card);
+}
+
+.round-card header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+}
+
+.mode {
+  font-weight: bold;
+}
+
+.round-date {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.round-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.round-values > div {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+.most-recent-stat {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 2px var(--yellow);
+}
+
+.no-rounds {
+  border-radius: 1.25rem;
+  padding: 2rem;
+  background: var(--card);
+}
+
+.pagination {
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Smaller screens */
+
+@media (max-width: 991px) {
+  .round-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* kept short, so the text stays above the phone's keyboard */
+@media (max-width: 600px) {
+  .app {
+    gap: 0.6rem;
+  }
+
+  .app-header {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .title {
+    font-size: 1.35rem;
+  }
+
+  .stat-tiles {
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-tile {
+    border-radius: 0.75rem;
+    padding: 0.2rem;
+    font-size: min(1rem, 4.2vw);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .text-section {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .text-lines {
+    height: 6.75rem;
+    font-size: 1.375rem;
+    line-height: 2.25rem;
+  }
+
+  .round-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* touch screens have their own keyboard */
+@media (pointer: coarse) {
+  .keyboard {
+    display: none;
+  }
+
+  .tap-hint {
+    display: block;
+  }
+
+  .typing-input:focus ~ .tap-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-lines {
+    scroll-behavior: auto;
+  }
+
+  .mistake {
+    animation-name: mistake-color;
+  }
+}
+
+@keyframes mistake-color {
+  0%,
+  80% {
+    background: var(--coral);
+  }
 }

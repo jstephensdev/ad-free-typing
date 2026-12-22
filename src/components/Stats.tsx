@@ -16,26 +16,25 @@ export const Stats = (): JSX.Element => {
 
   return (
     <section className="stats">
-      <div style={{ marginBottom: '10px', marginTop: '20px' }}>
-        <span>
-          {`Duration: `} &nbsp; <Timer />
-        </span>
-
-        <span>
-          {` | WPM:`} &nbsp;
-          <span className="wpm">{`${wpm}`}</span>
-        </span>
-
-        <span>
-          {` | ACC: `} &nbsp;
+      <div className="stat-tiles">
+        <div className="stat-tile">
+          <span className="stat-label">Duration</span>
+          <Timer />
+        </div>
+        <div className="stat-tile">
+          <span className="stat-label">WPM</span>
+          <span className="wpm">{wpm}</span>
+        </div>
+        <div className="stat-tile">
+          <span className="stat-label">Accuracy</span>
           <span className="acc">{`${acc}%`}</span>
-        </span>
-        <span>
-          {` | Error Rate: `} &nbsp;
+        </div>
+        <div className="stat-tile">
+          <span className="stat-label">Error rate</span>
           <span className="error-rate">{`${errorRate}%`}</span>
-        </span>
+        </div>
       </div>
-      <ProgressBar variant="success" now={progress} />
+      <ProgressBar now={progress} aria-label="Round progress" />
     </section>
   );
 };
