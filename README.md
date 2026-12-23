@@ -131,10 +131,6 @@ docker ps
 - Credits page with the licenses of the icons and packages used
 - Dockerfile and Docker instructions
 
-## Incomplete Features
-
-- Database connection (MySQL or PostgreSQL)
-
 ## Articles that helped
 
 - [Create a typing game with React Hooks, useKeyPress and Faker](https://betterprogramming.pub/create-a-typing-game-with-react-hooks-usekeypress-and-faker-28bbc7919820)
