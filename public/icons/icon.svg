@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The background runs to the edges; the keycap stays inside the area a mask keeps. -->
+  <path d="M0 0h512v512H0z" fill="#fff8ec"/>
+  <g stroke="#2b2150" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="106" y="112" width="300" height="296" rx="64" fill="#ff8a70"/>
+    <rect x="106" y="112" width="300" height="244" rx="64" fill="#ffd23f"/>
+    <path d="M190 252Q256 340 322 252Z" fill="#fff"/>
+  </g>
+  <g fill="#2b2150">
+    <circle cx="204" cy="200" r="22"/>
+    <circle cx="308" cy="200" r="22"/>
+  </g>
+</svg>
